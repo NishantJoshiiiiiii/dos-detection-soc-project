@@ -11,6 +11,7 @@ Steps performed:
 Created Kali (attacker) and Ubuntu Server (target) VMs on a Host-Only network
 Installed and confirmed Apache running on Ubuntu
 Verified connectivity between both machines
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_120808183.jpg)
 
 Kali IP Configuration Ubuntu IP Configuration Ping Test Success Apache Running
 
@@ -22,27 +23,35 @@ bash
 sudo hping3 -S --flood -V -p 80 <target-ip>
 
 hping3 Command Running Apache Unresponsive During Attack
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_120722750.jpg)
 
 Wireshark Investigation
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_122939586.jpg)
 
 Filter used: tcp.flags.syn==1 and tcp.flags.ack==0
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_123026400.jpg)
 
 Wireshark IO Graph Spike Wireshark Top Talkers Wireshark SYN ACK Filter
-
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_124033062.jpg)
 Findings: (fill in after analysis)
 
-Attack start time:
-Peak packets/sec:
-Attacker source IP:
+Attack start time:2026-10-26 01-38-24
+Peak packets/sec:2768.3
+Attacker source IP:192.168.137.128
 Target port:
 SYN count vs completed handshakes:
 Splunk Detection
 spl
 index=dos_project | timechart span=1m count by src_ip
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_133118522.jpg)
 index=dos_project tcp.flags.syn=1 tcp.flags.ack=0 | stats count by src_ip
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_134557784.jpg)
 index=dos_project | top dst_port
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_134852879.jpg)
 
 Splunk Upload Splunk Field List Splunk SYN ACK Ratio Query Splunk SYN Flood Dashboard Splunk Alert Config
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_141546745.jpg)
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261026_141546745.jpg)
 
 3. Attack 2 — Slowloris
 
