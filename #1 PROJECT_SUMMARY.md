@@ -67,20 +67,25 @@ Slowloris Command Running Apache Slow Response
 (https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_134922590.jpg)
 
 Wireshark Investigation
-
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_142617560.jpg)
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_143558021.jpg)
 Wireshark Long-Lived Connections Wireshark Incomplete HTTP Requests
 
 Findings: (fill in after analysis)
 
-Number of concurrent connections from attacker IP:
-How long connections stayed open:
+Number of concurrent connections from attacker IP:2153
+How long connections stayed open:256 sec
 HTTP request pattern observed:
 Splunk Detection
 spl
 index=dos_project sourcetype=slowloris | stats dc(dst_port) by src_ip
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_143558021.jpg)
 index=dos_project sourcetype=slowloris | stats count avg(tcp.len) by src_ip
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261028_144506130_BURST000_COVER_TOP.jpg)
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261028_144729588.jpg)
 
 Splunk Upload Slowloris Splunk Concurrent Connections Query Splunk Slowloris Dashboard
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261028_145340207.jpg)
 
 4. Combined Dashboard & Comparison
 
@@ -93,6 +98,7 @@ Bandwidth used
 Handshake behavior	Incomplete (SYN only)	Completed
 Detection method	SYN/ACK ratio, volume spike	Concurrent connection count, long duration
 Difficulty to detect	Easy (obvious spike)	Harder (low volume)
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261028_145340207.jpg)
 5. Mitigation (Bonus)
 bash
 # iptables SYN flood rate limit
