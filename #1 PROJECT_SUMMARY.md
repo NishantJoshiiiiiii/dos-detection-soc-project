@@ -59,8 +59,12 @@ Command used:
 
 bash
 python3 slowloris.py <target-ip> -p 80
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_132825786.jpg)
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_132849230.jpg)
 
 Slowloris Command Running Apache Slow Response
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_132943257.jpg)
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_134922590.jpg)
 
 Wireshark Investigation
 
@@ -94,6 +98,7 @@ bash
 # iptables SYN flood rate limit
 sudo iptables -A INPUT -p tcp --syn -m limit --limit 1/s --limit-burst 3 -j ACCEPT
 sudo iptables -A INPUT -p tcp --syn -j DROP
+(https://github.com/NishantJoshiiiiiii/dos-detection-soc-project/blob/main/IMG_20261027_142110633.jpg)
 
 
 6. MITRE ATT&CK Mapping
